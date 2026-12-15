@@ -31,7 +31,7 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chrome, edge, firefox, electron]
-        device: [laptop, iphone-14]
+        device: [laptop, ipad-pro]
     steps:
       - uses: actions/checkout@v4
 

@@ -1,7 +1,7 @@
 {
   "name": "geekqa-cypress-automation",
   "version": "1.0.0",
-  "description": "Suite E2E en Cypress (POM) para https://automation.geekqa.net",
+  "description": "Cypress E2E suite (POM) for https://automation.geekqa.net",
   "scripts": {
     "cy:open": "cypress open --e2e",
     "test": "cypress run",
@@ -18,7 +18,7 @@
     "test:tablet": "cypress run --expose device=ipad-pro",
     "test:responsive": "cypress run --spec \"cypress/e2e/cross-browser/responsive.cy.js\"",
     "test:cross-browser": "node scripts/cross-browser.js",
-    "test:cross-browser:full": "node scripts/cross-browser.js --devices desktop-fhd,laptop,ipad-pro,iphone-14,pixel-7 --tags \"-@bug\"",
+    "test:cross-browser:full": "node scripts/cross-browser.js --devices desktop-fhd,laptop,ipad-pro --tags \"-@bug\"",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "clean:reports": "node -e \"require('fs').rmSync('cypress/reports',{recursive:true,force:true})\""

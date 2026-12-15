@@ -2,33 +2,34 @@ import { BasePage } from '../../pages';
 import sections from '../../fixtures/sections.json';
 
 /**
- * Checks the browser capabilities the site relies on. Run this spec with every
+ * Checks the browser capabilities the site relies on. Run this spec in every
  * browser (npm run test:cross-browser) to detect engine-specific gaps.
  */
-describe('Compatibilidad del navegador', { tags: ['@cross-browser', '@smoke'] }, () => {
+describe('Browser compatibility', { tags: ['@cross-browser', '@smoke'] }, () => {
   const page = new BasePage();
 
   before(() => {
     const { name, family, version, majorVersion } = Cypress.browser;
-    cy.log(`Navegador: ${name} (${family}) v${version}`);
-    expect(majorVersion, 'versión mayor del navegador').to.be.a('number').and.greaterThan(0);
+    cy.log(`Browser: ${name} (${family}) v${version}`);
+    // majorVersion is reported as a string by some browsers.
+    expect(Number(majorVersion), 'browser major version').to.be.greaterThan(0);
   });
 
   beforeEach(() => {
     page.open();
   });
 
-  it('soporta nativamente los tipos de input usados por el sitio', () => {
+  it('natively supports the input types used by the site', () => {
     cy.document().then((doc) => {
       ['date', 'color', 'range', 'email', 'file'].forEach((type) => {
         const input = doc.createElement('input');
         input.setAttribute('type', type);
-        expect(input.type, `input[type=${type}] soportado`).to.eq(type);
+        expect(input.type, `input[type=${type}] supported`).to.eq(type);
       });
     });
   });
 
-  it('soporta las características CSS necesarias', () => {
+  it('supports the required CSS features', () => {
     cy.window().then((win) => {
       const features = [
         ['display', 'flex'],
@@ -43,7 +44,7 @@ describe('Compatibilidad del navegador', { tags: ['@cross-browser', '@smoke'] },
     });
   });
 
-  it('expone las APIs de validación de formularios y archivos', () => {
+  it('exposes the form validation and file APIs', () => {
     cy.window().then((win) => {
       expect(win.HTMLFormElement.prototype.checkValidity).to.be.a('function');
       expect(win.HTMLInputElement.prototype.reportValidity).to.be.a('function');
@@ -52,7 +53,7 @@ describe('Compatibilidad del navegador', { tags: ['@cross-browser', '@smoke'] },
     });
   });
 
-  it('inicializa los componentes JS de Bootstrap', () => {
+  it('initializes the Bootstrap JS components', () => {
     cy.window().then((win) => {
       const tooltip = win.document.querySelector('[data-bs-toggle="tooltip"]');
       const popover = win.document.querySelector('[data-bs-toggle="popover"]');
@@ -63,7 +64,7 @@ describe('Compatibilidad del navegador', { tags: ['@cross-browser', '@smoke'] },
     });
   });
 
-  it('recorre todas las secciones sin errores de JavaScript', () => {
+  it('walks through every section without JavaScript errors', () => {
     // Cypress fails the test on any uncaught exception, so this is an implicit error check.
     sections.forEach(({ id }) => {
       page.sidebar.goTo(id);
@@ -71,10 +72,10 @@ describe('Compatibilidad del navegador', { tags: ['@cross-browser', '@smoke'] },
     });
   });
 
-  it('renderiza la fuente de iconos de Bootstrap', () => {
+  it('renders the Bootstrap Icons font', () => {
     cy.get('.bi-exclamation-triangle-fill').should(($icon) => {
       const content = getComputedStyle($icon[0], '::before').content;
-      expect(content, 'glyph del icono').to.not.be.oneOf(['none', 'normal', '']);
+      expect(content, 'icon glyph').to.not.be.oneOf(['none', 'normal', '']);
     });
   });
 });

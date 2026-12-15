@@ -1,7 +1,7 @@
 import { AdvancedFormPage } from '../../pages';
 import data from '../../fixtures/formData.json';
 
-describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
+describe('Advanced form', { tags: ['@regression', '@forms'] }, () => {
   const page = new AdvancedFormPage();
   const { validUser, messages } = data;
 
@@ -9,13 +9,13 @@ describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
     page.open();
   });
 
-  context('Estructura', () => {
-    it('inicia vacío y sin mensaje de éxito', () => {
+  context('Structure', () => {
+    it('starts empty and without a success message', () => {
       page.shouldBeEmpty();
       page.shouldNotBeSubmitted();
     });
 
-    it('lista los países disponibles con un placeholder', () => {
+    it('lists the available countries with a placeholder option', () => {
       page.countryOptions.first().should('have.value', '').and('have.text', 'Elige...');
       page.countryOptions.then(($options) => {
         const countries = Cypress._.map($options.slice(1), 'text');
@@ -23,7 +23,7 @@ describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
       });
     });
 
-    it('asocia cada label con su control (for/id)', () => {
+    it('associates every label with its control (for/id)', () => {
       ['adv-name', 'adv-email', 'adv-country'].forEach((id) => {
         cy.get(`label[for="${id}"]`).should('be.visible');
       });
@@ -33,35 +33,35 @@ describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
     });
   });
 
-  context('Envío exitoso', () => {
-    it('envía el formulario con datos válidos y lo reinicia', { tags: '@smoke' }, () => {
+  context('Successful submission', () => {
+    it('submits valid data and resets the form', { tags: '@smoke' }, () => {
       page.fillForm(validUser).submit();
       page.shouldBeSubmittedSuccessfully(messages.advancedSuccess);
       page.shouldBeEmpty();
     });
 
     data.countries.forEach((country) => {
-      it(`acepta el país "${country}"`, () => {
+      it(`accepts the country "${country}"`, () => {
         page.fillForm({ ...validUser, country }).submit();
         page.shouldBeSubmittedSuccessfully(messages.advancedSuccess);
       });
     });
 
     Object.keys(data.hobbies).forEach((hobby) => {
-      it(`acepta un único hobby "${hobby}"`, () => {
+      it(`accepts a single hobby "${hobby}"`, () => {
         page.fillForm({ ...validUser, hobbies: [hobby] }).submit();
         page.shouldBeSubmittedSuccessfully(messages.advancedSuccess);
       });
     });
 
-    it('acepta todos los hobbies seleccionados', () => {
+    it('accepts all hobbies selected', () => {
       page.fillForm({ ...validUser, hobbies: Object.keys(data.hobbies) }).submit();
       page.shouldBeSubmittedSuccessfully(messages.advancedSuccess);
     });
   });
 
-  context('Validaciones', () => {
-    it('marca todos los campos obligatorios al enviar vacío', { tags: '@smoke' }, () => {
+  context('Validation', () => {
+    it('flags every required field when submitted empty', { tags: '@smoke' }, () => {
       page.submit();
       page.form.should('have.class', 'was-validated');
       page.shouldNotBeSubmitted();
@@ -86,7 +86,7 @@ describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
     ];
 
     missingFieldCases.forEach(({ field, override, invalid }) => {
-      it(`no envía si falta el campo "${field}"`, () => {
+      it(`is not submitted when "${field}" is missing`, () => {
         page.fillForm({ ...validUser, ...override }).submit();
         page.shouldNotBeSubmitted();
         page.form.should('have.class', 'was-validated');
@@ -94,21 +94,21 @@ describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
       });
     });
 
-    it('no envía si no se selecciona ningún hobby', () => {
+    it('is not submitted when no hobby is selected', () => {
       page.fillForm({ ...validUser, hobbies: [] }).submit();
       page.shouldNotBeSubmitted();
       page.hobbiesError.should('be.visible').and('have.text', messages.advanced.hobbies);
     });
 
     data.invalidEmails.forEach((email) => {
-      it(`rechaza el email inválido "${email}"`, () => {
+      it(`rejects the invalid email "${email}"`, () => {
         page.fillForm({ ...validUser, email }).submit();
         page.shouldNotBeSubmitted();
         page.email.should('match', ':invalid');
       });
     });
 
-    it('permite corregir los errores y enviar', () => {
+    it('can be submitted after fixing the errors', () => {
       page.submit();
       page.shouldNotBeSubmitted();
       page.fillForm(validUser).submit();
@@ -116,8 +116,8 @@ describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
     });
   });
 
-  context('Controles', () => {
-    it('los radios de género son mutuamente excluyentes', () => {
+  context('Controls', () => {
+    it('makes the gender radios mutually exclusive', () => {
       page.selectGender('M');
       page.gender('M').should('be.checked');
       page.selectGender('F');
@@ -125,7 +125,7 @@ describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
       page.gender('M').should('not.be.checked');
     });
 
-    it('los hobbies permiten selección múltiple y deselección', () => {
+    it('allows selecting several hobbies and unselecting them', () => {
       page.checkHobbies(['reading', 'sports']);
       page.hobbies.filter(':checked').should('have.length', 2);
       page.uncheckHobbies(['reading']);
@@ -134,20 +134,20 @@ describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
     });
   });
 
-  context('Cancelar', () => {
-    it('limpia todos los campos', () => {
+  context('Cancel', () => {
+    it('clears every field', () => {
       page.fillForm(validUser).cancel();
       page.shouldBeEmpty();
     });
 
-    it('limpia el estado de validación', () => {
+    it('clears the validation state', () => {
       page.submit();
       page.form.should('have.class', 'was-validated');
       page.cancel();
       page.form.should('not.have.class', 'was-validated');
     });
 
-    it('oculta el mensaje de éxito previo', () => {
+    it('hides a previous success message', () => {
       page.fillForm(validUser).submit();
       page.shouldBeSubmittedSuccessfully(messages.advancedSuccess);
       page.cancel();
@@ -155,13 +155,13 @@ describe('Formulario Avanzado', { tags: ['@regression', '@forms'] }, () => {
     });
   });
 
-  context('Defectos conocidos', { tags: '@bug' }, () => {
-    it('no debe mostrar errores de género/hobbies antes de interactuar', () => {
+  context('Known defects', { tags: '@bug' }, () => {
+    it('does not show gender/hobbies errors before any interaction', () => {
       page.genderError.should('not.be.visible');
       page.hobbiesError.should('not.be.visible');
     });
 
-    it('debe ocultar el error de género tras un envío exitoso', () => {
+    it('hides the gender error after a successful submission', () => {
       page.fillForm(validUser).submit();
       page.shouldBeSubmittedSuccessfully(messages.advancedSuccess);
       page.genderError.should('not.be.visible');

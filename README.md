@@ -1,108 +1,112 @@
-# GeekQA – Suite E2E con Cypress (POM)
+# GeekQA – Cypress E2E suite (POM)
 
-Suite de pruebas funcionales y cross-browser para
-[automation.geekqa.net](https://automation.geekqa.net), escrita con Cypress + JavaScript
-siguiendo el patrón **Page Object Model**.
+Functional and cross-browser test suite for
+[automation.geekqa.net](https://automation.geekqa.net), written with Cypress + JavaScript
+following the **Page Object Model** pattern.
 
-## Requisitos
-- Node.js 20 o superior
-- Navegadores opcionales para cross-browser: Chrome, Edge y Firefox. Electron viene con Cypress.
+## Requirements
+- Node.js 20+
+- Optional browsers for cross-browser runs: Chrome, Edge and Firefox. Electron ships with Cypress.
 
 ```bash
 npm ci
-npm run cy:open      # modo interactivo
-npm test             # toda la suite (excluye @bug) en Electron
+npm run cy:open      # interactive mode
+npm test             # whole suite (excluding @bug) in Electron
 ```
 
-## Estructura
+## Project structure
 
 ```
 cypress/
 ├── e2e/
 │   ├── navigation/       # layout, sidebar
-│   ├── components/       # un spec por componente
-│   ├── forms/            # formulario simple, paso a paso y avanzado
-│   └── cross-browser/    # compatibilidad del navegador + emulación de dispositivos
-├── fixtures/             # datos de prueba (secciones, formularios, dispositivos, archivos)
+│   ├── components/       # one spec per component
+│   ├── forms/            # simple, multi-step and advanced forms
+│   └── cross-browser/    # browser compatibility + device emulation
+├── fixtures/             # test data (sections, forms, devices, upload files)
 ├── pages/
-│   ├── BasePage.js       # clase base: open(), section, find(), heading
-│   ├── components/       # Sidebar, Layout (piezas compartidas)
-│   ├── sections/         # un Page Object por sección
-│   └── index.js          # punto único de importación
+│   ├── BasePage.js       # base class: open(), section, find(), heading
+│   ├── components/       # Sidebar, Layout (shared pieces)
+│   ├── sections/         # one page object per section
+│   └── index.js          # single import entry point
 └── support/
-    ├── commands.js       # visitApp, stubThirdPartyImages, getIframeBody, assertNoHorizontalScroll
+    ├── commands.js       # visitApp, stubThirdPartyImages, assertNoHorizontalScroll
     └── e2e.js
-scripts/cross-browser.js  # matriz navegador x dispositivo
-.github/workflows/        # CI con matriz de navegadores
-BUGS.md                   # defectos encontrados
+scripts/cross-browser.js  # browser x device matrix runner
+.github/workflows/        # CI with a browser matrix
+BUGS.md                   # defects found on the site
 ```
 
-## Decisiones de diseño
-- **POM por capas.** `BasePage` contiene lo común. Cada sección declara solo su `sectionId` y un
-  mapa `selectors` estático: si cambia el DOM, se edita un solo archivo. Los métodos devuelven
-  `this` para encadenar (`page.fillForm(user).submit()`).
-- **Datos fuera del código.** Usuarios, mensajes, textos de la interfaz y dispositivos viven en
-  `fixtures/`. Las pruebas data-driven se generan a partir de esos datos.
-- **Determinismo, sin `cy.wait(ms)`:**
-  - las imágenes de `picsum.photos` se stubbean con `cy.intercept`;
-  - las animaciones CSS se desactivan en `cy.visitApp()`;
-  - el autoplay del carrusel se pausa a través de la API de Bootstrap;
-  - `window.alert` se captura con `cy.on('window:alert')`.
-- **Selectores:** se usan `id` y atributos semánticos. El sitio no tiene `data-cy`, y agregarlos se
-  recomienda en `BUGS.md`.
-- **Tags con `@cypress/grep`:** `@smoke`, `@regression`, `@components`, `@forms`, `@navigation`,
-  `@cross-browser`, `@responsive`, `@a11y`, `@slow`, `@external` y `@bug`.
-- **Defectos conocidos** con tag `@bug`. Se excluyen por defecto (`expose.grepTags: '-@bug'`) para
-  que el pipeline quede en verde mientras se corrigen, sin perder las pruebas que los describen.
-- **Retries** solo en `cypress run` (2), reporte HTML con Mochawesome y ESLint con
+## Design decisions
+- **Layered POM.** `BasePage` holds the shared behaviour. Each section only declares its
+  `sectionId` and a static `selectors` map, so a DOM change means editing a single file.
+  Methods return `this` for chaining (`page.fillForm(user).submit()`).
+- **Data outside the code.** Users, messages, UI copy and device profiles live in `fixtures/`.
+  Data-driven tests are generated from them. The UI copy stays in Spanish because it mirrors
+  the application under test.
+- **Determinism, no `cy.wait(ms)`:**
+  - `picsum.photos` images are stubbed with `cy.intercept`;
+  - CSS animations are disabled in `cy.visitApp()`;
+  - carousel autoplay is paused through the Bootstrap API;
+  - `window.alert` and page unloads are captured with `cy.on(...)` stubs.
+- **Selectors:** ids and semantic attributes are used. The site has no `data-cy` attributes;
+  adding them is recommended in `BUGS.md`.
+- **Tags with `@cypress/grep`:** `@smoke`, `@regression`, `@components`, `@forms`,
+  `@navigation`, `@cross-browser`, `@responsive`, `@a11y`, `@visual`, `@slow`, `@external` and
+  `@bug`.
+- **Known defects** are tagged `@bug` and excluded by default (`expose.grepTags: '-@bug'`). The
+  pipeline stays green while they are being fixed, and the tests that describe them are kept.
+- **Retries** only in `cypress run` (2), Mochawesome HTML report, and ESLint with
   `eslint-plugin-cypress`.
 
 ## Scripts
 
-| Script | Descripción |
+| Script | Description |
 |--------|-------------|
-| `npm test` | Suite completa, sin `@bug` |
-| `npm run test:smoke` | Solo `@smoke` |
-| `npm run test:regression` | Regresión |
-| `npm run test:forms` / `test:components` | Por carpeta |
-| `npm run test:bugs` | Solo defectos conocidos (se espera que fallen) |
-| `npm run test:chrome` / `test:edge` / `test:firefox` / `test:electron` | Suite en un navegador |
-| `npm run test:mobile` / `test:tablet` | Suite completa emulando iPhone 14 / iPad Pro |
-| `npm run test:responsive` | Todos los perfiles de `devices.json` en el navegador actual |
-| `npm run test:cross-browser` | Matriz `@smoke`: Chrome, Edge, Firefox y Electron × laptop, iPhone 14 |
-| `npm run test:cross-browser:full` | Matriz completa: todas las pruebas × 5 dispositivos |
+| `npm test` | Whole suite, without `@bug` |
+| `npm run test:smoke` | `@smoke` only |
+| `npm run test:regression` | Regression |
+| `npm run test:forms` / `test:components` | By folder |
+| `npm run test:bugs` | Known defects only (expected to fail) |
+| `npm run test:chrome` / `test:edge` / `test:firefox` / `test:electron` | Suite in one browser |
+| `npm run test:tablet` | Whole suite emulating an iPad Pro |
+| `npm run test:mobile` | Whole suite emulating an iPhone 14 (blocked by BUG-07, expect failures) |
+| `npm run test:responsive` | Every profile in `devices.json` in the current browser |
+| `npm run test:cross-browser` | `@smoke` matrix: Chrome, Edge, Firefox and Electron × laptop, iPad Pro |
+| `npm run test:cross-browser:full` | Full matrix: every test × 3 device profiles |
 | `npm run lint` | ESLint |
 
-Filtros ad hoc:
+Ad hoc filters:
 
 ```bash
 npx cypress run --expose grepTags="@forms+@smoke"
 npx cypress run --expose grep="Modal"
-npx cypress run --browser firefox --expose device=pixel-7
-node scripts/cross-browser.js --browsers chrome,firefox --devices ipad-pro --tags @forms
+npx cypress run --browser firefox --expose device=ipad-pro
+node scripts/cross-browser.js --browsers chrome,firefox --devices desktop-fhd --tags @forms
 ```
 
-## Cross-browser
-1. **Navegadores reales:** Chrome, Edge, Firefox y Electron, con `--browser`. El script
-   `scripts/cross-browser.js` detecta cuáles están instalados, ejecuta la matriz y genera un reporte
-   por combinación en `cypress/reports/<browser>-<device>/`.
-2. **Emulación de dispositivos:** `--expose device=<nombre>` aplica el viewport y el `userAgent` del
-   perfil definido en `fixtures/devices.json` a toda la ejecución.
-3. **Spec responsive:** recorre todos los perfiles y valida layout (sidebar apilado o lateral según el
-   breakpoint `md` de Bootstrap), ausencia de scroll horizontal, modal, carrusel y formularios.
-4. **Spec de compatibilidad:** valida el soporte de los tipos de input, las features CSS (3D
-   transforms, sticky), las APIs de validación y archivos, la inicialización de Bootstrap y la
-   fuente de iconos.
-5. **CI:** `.github/workflows/cypress.yml` ejecuta la matriz navegador × dispositivo en la imagen
-   oficial `cypress/browsers`.
+## Cross-browser testing
+1. **Real browsers:** Chrome, Edge, Firefox and Electron through `--browser`. The
+   `scripts/cross-browser.js` runner detects the installed browsers, runs the matrix and writes
+   one report per combination to `cypress/reports/<browser>-<device>/`.
+2. **Device emulation:** `--expose device=<name>` applies the viewport and `userAgent` of the
+   profile defined in `fixtures/devices.json` to the whole run.
+3. **Responsive spec:** goes through every profile and checks the layout. The sidebar must be
+   stacked or side by side depending on Bootstrap's `md` breakpoint. It also checks that there
+   is no horizontal scroll and that the content stays reachable, and covers the modal, the
+   carousel and the forms.
+4. **Compatibility spec:** checks support for the input types, the CSS features (3D transforms,
+   sticky), the validation and file APIs, the Bootstrap initialization and the icon font.
+5. **CI:** `.github/workflows/cypress.yml` runs the browser × device matrix on the official
+   `cypress/browsers` image.
 
-> **Safari/WebKit:** Cypress lo soporta de forma experimental. Para habilitarlo, instala
-> `playwright-webkit`, agrega `experimentalWebKitSupport: true` y ejecuta con `--browser webkit`.
+> **Safari/WebKit:** Cypress supports it experimentally. To enable it, install
+> `playwright-webkit`, add `experimentalWebKitSupport: true` and run with `--browser webkit`.
 
-> **Iframe cross-origin:** para leer el contenido de `example.com` se usa
-> `chromeWebSecurity: false`, que solo funciona en Chromium. En Firefox esa prueba se omite
-> automáticamente (`{ browser: { family: 'chromium' } }`).
+> **Cross-origin iframe:** reading the `example.com` content requires
+> `chromeWebSecurity: false`, which only works in Chromium. That test is skipped automatically in
+> Firefox (`{ browser: { family: 'chromium' } }`).
 
-## Reportes
-Después de `cypress run`, el reporte HTML queda en `cypress/reports/index.html`. Las capturas de los
-fallos van incrustadas en el reporte.
+## Reports
+After `cypress run`, the HTML report is written to `cypress/reports/index.html`, with the
+screenshots of failed tests embedded.

@@ -18,5 +18,5 @@
   "breadcrumb": ["Home", "Library", "Data"],
   "pagination": { "totalRows": 15, "perPage": 10 },
   "flipCards": ["Descripción 1", "Descripción 2", "Descripción 3"],
-  "iframe": { "src": "https://example.com", "heading": "Example Domain" }
+  "iframe": { "src": "https://example.com", "documentTitle": "Example Domain" }
 }

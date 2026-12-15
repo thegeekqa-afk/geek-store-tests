@@ -12,7 +12,7 @@
     "travel": "Viajar",
     "sports": "Deportes"
   },
-  "invalidEmails": ["plainaddress", "user@", "@domain.com", "user name@mail.com"],
+  "invalidEmails": ["plainaddress", "user@", "@domain.com", "user@@mail.com"],
   "validEmails": ["qa@geekqa.net", "first.last+tag@sub.domain.co"],
   "messages": {
     "advancedSuccess": "¡Formulario avanzado enviado con éxito!",

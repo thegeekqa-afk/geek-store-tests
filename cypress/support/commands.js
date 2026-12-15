@@ -53,18 +53,6 @@ Cypress.Commands.add('visitApp', (options = {}) => {
 });
 
 /**
- * Yields the <body> of an iframe once its document has loaded.
- * Works for cross-origin frames only in Chromium browsers with `chromeWebSecurity: false`.
- */
-Cypress.Commands.add('getIframeBody', (selector) => {
-  return cy
-    .get(selector, { log: false })
-    .its('0.contentDocument.body', { log: false })
-    .should('not.be.empty')
-    .then(cy.wrap);
-});
-
-/**
  * Asserts the page has no horizontal overflow (a common responsive defect).
  */
 Cypress.Commands.add('assertNoHorizontalScroll', () => {

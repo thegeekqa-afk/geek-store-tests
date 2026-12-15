@@ -8,7 +8,7 @@ describe('Iframe', { tags: ['@regression', '@components'] }, () => {
     page.open();
   });
 
-  it('embebe la URL esperada con las dimensiones definidas', { tags: '@smoke' }, () => {
+  it('embeds the expected URL with the defined dimensions', { tags: '@smoke' }, () => {
     page.iframe
       .should('be.visible')
       .and('have.attr', 'src', ui.iframe.src)
@@ -16,19 +16,20 @@ describe('Iframe', { tags: ['@regression', '@components'] }, () => {
       .and('have.attr', 'height', '200');
   });
 
-  it('ocupa todo el ancho de su contenedor', () => {
+  it('spans the full width of its container', () => {
     page.iframe.then(($iframe) => {
-      const parentWidth = $iframe.parent().width();
-      expect($iframe.outerWidth()).to.be.closeTo(parentWidth, 1);
+      expect($iframe.outerWidth()).to.be.closeTo($iframe.parent().width(), 1);
     });
   });
 
   // Reading a cross-origin frame requires disabling web security, which only Chromium supports.
+  // The assertion targets the document title because the third-party page content may change.
   it(
-    'carga el contenido del documento embebido',
+    'loads the embedded document',
     { browser: { family: 'chromium' }, tags: '@external' },
     () => {
-      page.body.find('h1').should('have.text', ui.iframe.heading);
+      page.document.its('title').should('eq', ui.iframe.documentTitle);
+      page.body.should('not.be.empty');
     },
   );
 });

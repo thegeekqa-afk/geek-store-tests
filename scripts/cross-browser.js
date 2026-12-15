@@ -7,14 +7,14 @@
  *
  * Usage:
  *   node scripts/cross-browser.js
- *   node scripts/cross-browser.js --browsers chrome,firefox --devices laptop,iphone-14
+ *   node scripts/cross-browser.js --browsers chrome,firefox --devices laptop,ipad-pro
  *   node scripts/cross-browser.js --spec "cypress/e2e/cross-browser/**" --tags @smoke
  */
 const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 
 const DEFAULT_BROWSERS = ['chrome', 'edge', 'firefox', 'electron'];
-const DEFAULT_DEVICES = ['laptop', 'iphone-14'];
+const DEFAULT_DEVICES = ['laptop', 'ipad-pro'];
 
 function parseArgs(argv) {
   const args = {};

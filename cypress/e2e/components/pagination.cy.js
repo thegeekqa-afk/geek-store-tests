@@ -1,7 +1,7 @@
 import { PaginationPage } from '../../pages';
 import ui from '../../fixtures/uiContent.json';
 
-describe('Paginación', { tags: ['@regression', '@components'] }, () => {
+describe('Pagination', { tags: ['@regression', '@components'] }, () => {
   const page = new PaginationPage();
   const { totalRows, perPage } = ui.pagination;
   const totalPages = Math.ceil(totalRows / perPage);
@@ -10,13 +10,13 @@ describe('Paginación', { tags: ['@regression', '@components'] }, () => {
     page.open();
   });
 
-  it('muestra la tabla con encabezados ID y Nombre', () => {
+  it('renders the table with ID and Nombre headers', () => {
     page.headers.then(($th) => {
       expect(Cypress._.map($th, 'innerText')).to.deep.equal(['ID', 'Nombre']);
     });
   });
 
-  it(`contiene ${totalRows} registros en total con datos consistentes`, () => {
+  it(`contains ${totalRows} consistent rows in total`, () => {
     page.rows.should('have.length', totalRows);
     page.rows.each(($row, index) => {
       const id = index + 1;
@@ -25,27 +25,27 @@ describe('Paginación', { tags: ['@regression', '@components'] }, () => {
     });
   });
 
-  it(`renderiza ${totalPages} botones de página`, () => {
+  it(`renders ${totalPages} page buttons`, () => {
     page.pageButtons.should('have.length', totalPages);
   });
 
-  it(`la página 1 muestra los primeros ${perPage} registros`, { tags: '@smoke' }, () => {
+  it(`shows the first ${perPage} rows on page 1`, { tags: '@smoke' }, () => {
     page.shouldShowIds(1, perPage);
   });
 
-  it('la página 2 muestra los registros restantes', { tags: '@smoke' }, () => {
+  it('shows the remaining rows on page 2', { tags: '@smoke' }, () => {
     page.goToPage(2).shouldShowIds(perPage + 1, totalRows);
   });
 
-  it('permite volver a la página 1', () => {
+  it('allows going back to page 1', () => {
     page.goToPage(2).goToPage(1).shouldShowIds(1, perPage);
   });
 
-  it('hacer clic en la página actual no altera los resultados', () => {
+  it('keeps the results when clicking the current page', () => {
     page.goToPage(1).shouldShowIds(1, perPage);
   });
 
-  it('indica visualmente la página activa', { tags: '@bug' }, () => {
+  it('highlights the active page', { tags: '@bug' }, () => {
     page.goToPage(2);
     page.pageButton(2).parent().should('have.class', 'active');
     page.pageButton(1).parent().should('not.have.class', 'active');

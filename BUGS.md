@@ -1,54 +1,83 @@
-# Reporte de defectos – automation.geekqa.net
+# Defect report – automation.geekqa.net
 
-Defectos detectados durante el análisis y automatización de la suite. Cada uno tiene pruebas
-con el tag `@bug`, excluidas de la ejecución por defecto. Para ejecutarlas:
-`npm run test:bugs`.
+Defects found while analysing and automating the site. Each one is covered by tests tagged
+`@bug`, which are excluded from the default run. Run them with `npm run test:bugs`.
 
-| ID | Sección | Severidad | Resumen |
-|----|---------|-----------|---------|
-| BUG-01 | Form. Paso a Paso | Alta | Los 3 pasos se muestran a la vez |
-| BUG-02 | Form. Paso a Paso | Media | Se puede avanzar con campos obligatorios vacíos o inválidos |
-| BUG-03 | Formulario Avanzado | Media | Los errores de género y hobbies se muestran al cargar |
-| BUG-04 | Paginación | Baja | No se indica la página activa |
-| BUG-05 | Breadcrumb | Baja (a11y) | Faltan `aria-label` y `aria-current` |
+| ID | Section | Severity | Summary |
+|----|---------|----------|---------|
+| BUG-07 | Layout (mobile) | High | On viewports < 768px the sticky sidebar covers the section content |
+| BUG-01 | Multi-step form | High | All 3 steps are displayed at the same time |
+| BUG-02 | Multi-step form | Medium | Can move forward with empty or invalid required fields |
+| BUG-03 | Advanced form | Medium | Gender and hobbies errors are shown on page load |
+| BUG-06 | Text & Multimedia | Low | Flip-card containers collapse to 0px height |
+| BUG-04 | Pagination | Low | The active page is not highlighted |
+| BUG-05 | Breadcrumb | Low (a11y) | Missing `aria-label` and `aria-current` |
 
 ---
 
-### BUG-01 – El formulario paso a paso muestra todos los pasos simultáneamente
-- **Pasos:** abrir "Form. Paso a Paso".
-- **Esperado:** solo se ve el "Paso 1: Datos".
-- **Actual:** se ven los pasos 1, 2 y 3 con todos sus botones.
-- **Causa:** el JS alterna la clase `.step.active`, pero no existe CSS que oculte `.step:not(.active)`.
-- **Prueba:** `multistep-form.cy.js › solo debe mostrar el paso activo`.
+### BUG-07 – The sidebar covers the content on mobile and portrait tablets
+- **Steps:** open the site on a viewport narrower than 768px (iPhone 14, Pixel 7, iPad Mini
+  portrait…), go to "Modal" or "Formulario Avanzado" and scroll to the controls.
+- **Expected:** the section content can be seen and used.
+- **Actual:** `#sidebar` is `position: sticky; top: 0; min-height: 100vh` and has a white
+  background. Once the columns stack, it stays pinned over the whole viewport and covers the
+  content, so the "Abrir Modal" button and the form inputs cannot be clicked.
+- **Suggested fix:** apply `position: sticky` and `min-height: 100vh` only from the `md`
+  breakpoint up, or turn the sidebar into an offcanvas/collapsible menu on small screens.
+- **Tests:** `responsive.cy.js` › "keeps section content reachable", "fits the modal inside the
+  viewport" and "completes the advanced form" on the stacked device profiles.
 
-### BUG-02 – El formulario paso a paso no valida los campos `required`
-- **Pasos:** sin escribir el nombre, clic en "Siguiente". O escribir `no-es-un-email` en el paso 2 y hacer clic en "Siguiente".
-- **Esperado:** no se avanza y se muestra un error.
-- **Actual:** avanza, y el resumen muestra `Nombre: , Email: ` o un email inválido.
-- **Causa:** los botones son `type="button"` y no llaman a `checkValidity()`.
-- **Pruebas:** `multistep-form.cy.js › no debe avanzar ...`.
+### BUG-01 – The multi-step form displays every step at once
+- **Steps:** open "Form. Paso a Paso".
+- **Expected:** only "Paso 1: Datos" is visible.
+- **Actual:** steps 1, 2 and 3 are visible together, with all their buttons.
+- **Root cause:** the JS toggles `.step.active`, but no CSS rule hides `.step:not(.active)`.
+- **Test:** `multistep-form.cy.js` › "displays only the active step".
 
-### BUG-03 – El formulario avanzado muestra errores antes de interactuar
-- **Pasos:** abrir "Formulario Avanzado".
-- **Esperado:** no se muestra ningún error hasta enviar.
-- **Actual:** "Selecciona tu género." y "Selecciona al menos un hobby." están visibles desde el inicio. El error de género sigue visible incluso después de un envío exitoso.
-- **Causa:** ambos elementos tienen la clase `d-block`, que usa `display:block !important` y anula el `style="display:none"` inline.
-- **Pruebas:** `advanced-form.cy.js › Defectos conocidos`.
+### BUG-02 – The multi-step form does not validate required fields
+- **Steps:** click "Siguiente" with an empty name, or type `not-an-email` on step 2 and click
+  "Siguiente".
+- **Expected:** the step does not advance and an error is displayed.
+- **Actual:** it advances, and the summary shows `Nombre: , Email: ` or the invalid email.
+- **Root cause:** the buttons are `type="button"` and never call `checkValidity()`.
+- **Tests:** `multistep-form.cy.js` › "does not move to step …".
 
-### BUG-04 – La paginación no marca la página activa
-- **Pasos:** en "Paginación", hacer clic en "2".
-- **Esperado:** el `li.page-item` de la página 2 recibe `.active` (y `aria-current="page"`).
-- **Actual:** ningún botón indica la página actual.
-- **Prueba:** `pagination.cy.js › indica visualmente la página activa`.
+### BUG-03 – The advanced form shows errors before any interaction
+- **Steps:** open "Formulario Avanzado".
+- **Expected:** no error is displayed until the form is submitted.
+- **Actual:** "Selecciona tu género." and "Selecciona al menos un hobby." are visible from the
+  start. The gender error stays visible even after a successful submission.
+- **Root cause:** both elements have the `d-block` class (`display:block !important`), which
+  overrides the inline `style="display:none"`.
+- **Tests:** `advanced-form.cy.js` › "Known defects".
 
-### BUG-05 – El breadcrumb no cumple el patrón WAI-ARIA
-- **Esperado:** `<nav aria-label="breadcrumb">` y `aria-current="page"` en el último ítem.
-- **Actual:** no tiene ninguno de los dos atributos.
-- **Pruebas:** `breadcrumb.cy.js › Accesibilidad`.
+### BUG-06 – Flip-card containers have no height
+- **Steps:** open "Texto & Multimedia" and inspect `.flip-card`.
+- **Expected:** the card reserves the height of its content (~100px).
+- **Actual:** `.flip-card` measures 150×0 px because both faces are `position:absolute`. The
+  content overflows into the surrounding layout and the card itself cannot be clicked: only its
+  faces can.
+- **Suggested fix:** give `.flip-card-inner` an explicit height or keep one face in the normal flow.
+- **Test:** `flip-cards.cy.js` › "reserves layout height for the card content".
 
-## Observaciones (no son defectos bloqueantes)
-- El botón "Guardar" del modal no tiene ninguna acción.
-- El Formulario Simple, cuando el email es válido, hace un submit nativo que recarga la página sin dar feedback al usuario. Al recargar, la vista vuelve a "Alert Box".
-- El Formulario Paso a Paso usa `window.alert()` para confirmar el envío. Esto bloquea la interfaz y hace más difícil automatizarlo.
-- Ningún control tiene atributos `data-testid`/`data-cy`. Agregarlos haría los selectores más estables.
-- Las imágenes de `picsum.photos` son aleatorias y la mayoría no tiene `alt`.
+### BUG-04 – Pagination does not highlight the active page
+- **Steps:** in "Paginación", click "2".
+- **Expected:** the page 2 `li.page-item` gets `.active` (and `aria-current="page"`).
+- **Actual:** no button indicates the current page.
+- **Test:** `pagination.cy.js` › "highlights the active page".
+
+### BUG-05 – The breadcrumb does not follow the WAI-ARIA pattern
+- **Expected:** `<nav aria-label="breadcrumb">` and `aria-current="page"` on the last item.
+- **Actual:** neither attribute is present.
+- **Tests:** `breadcrumb.cy.js` › "Accessibility".
+
+## Observations (not blocking)
+- The modal "Guardar" button has no action bound.
+- On a valid email, the simple form performs a native submit that reloads the page without any
+  feedback to the user. After the reload the view goes back to "Alert Box".
+- The multi-step form confirms the submission with `window.alert()`, which blocks the UI and is
+  harder to automate.
+- No control has `data-testid`/`data-cy` attributes. Adding them would make selectors more stable.
+- The `picsum.photos` images are random and most of them have no `alt` text.
+- `example.com`, embedded in the iframe, states it should not be relied on for testing. A
+  self-hosted page would be more stable.

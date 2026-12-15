@@ -8,7 +8,7 @@ describe('Alert Box', { tags: ['@regression', '@components'] }, () => {
     page.open();
   });
 
-  it('muestra la alerta de advertencia con icono y mensaje', { tags: '@smoke' }, () => {
+  it('displays the warning alert with icon and message', { tags: '@smoke' }, () => {
     page.alert
       .should('be.visible')
       .and('have.class', 'alert-warning')
@@ -17,15 +17,15 @@ describe('Alert Box', { tags: ['@regression', '@components'] }, () => {
     page.icon.should('be.visible');
   });
 
-  it('expone role="alert" para lectores de pantalla', () => {
+  it('exposes role="alert" for screen readers', () => {
     page.alert.should('have.attr', 'role', 'alert');
   });
 
-  it('se elimina del DOM al cerrarla con el botón X', { tags: '@smoke' }, () => {
+  it('is removed from the DOM when dismissed with the close button', { tags: '@smoke' }, () => {
     page.close().shouldBeDismissed();
   });
 
-  it('reaparece tras recargar la página', () => {
+  it('reappears after reloading the page', () => {
     page.close().shouldBeDismissed();
     cy.reload();
     page.alert.should('be.visible');

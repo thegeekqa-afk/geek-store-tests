@@ -9,29 +9,29 @@ describe('Tooltip / Popover', { tags: ['@regression', '@components'] }, () => {
   });
 
   context('Tooltip', () => {
-    it('no se muestra inicialmente', () => {
+    it('is not displayed initially', () => {
       page.shouldNotShowTooltip();
     });
 
-    it('se muestra al pasar el mouse con el texto esperado', { tags: '@smoke' }, () => {
+    it('shows the expected text on mouse hover', { tags: '@smoke' }, () => {
       page.hoverTooltip();
       page.tooltip.should('be.visible');
       page.tooltipInner.should('have.text', ui.tooltip);
     });
 
-    it('se oculta al retirar el mouse', () => {
+    it('hides when the mouse leaves', () => {
       page.hoverTooltip();
       page.tooltip.should('be.visible');
       page.unhoverTooltip().shouldNotShowTooltip();
     });
 
-    it('es accesible por teclado: aparece con focus y desaparece con blur', () => {
+    it('is keyboard accessible: appears on focus and disappears on blur', () => {
       page.focusTooltip();
       page.tooltipInner.should('have.text', ui.tooltip);
       page.blurTooltip().shouldNotShowTooltip();
     });
 
-    it('vincula el tooltip al botón mediante aria-describedby', () => {
+    it('links the tooltip to its trigger through aria-describedby', () => {
       page.hoverTooltip();
       page.tooltip.invoke('attr', 'id').then((id) => {
         page.tooltipTrigger.should('have.attr', 'aria-describedby', id);
@@ -40,18 +40,18 @@ describe('Tooltip / Popover', { tags: ['@regression', '@components'] }, () => {
   });
 
   context('Popover', () => {
-    it('no se muestra inicialmente', () => {
+    it('is not displayed initially', () => {
       page.shouldNotShowPopover();
     });
 
-    it('se muestra al hacer clic con título y contenido', { tags: '@smoke' }, () => {
+    it('shows title and content on click', { tags: '@smoke' }, () => {
       page.togglePopover();
       page.popover.should('be.visible');
       page.popoverHeader.should('have.text', ui.popover.title);
       page.popoverBody.should('have.text', ui.popover.body);
     });
 
-    it('se oculta al hacer clic nuevamente en el botón', () => {
+    it('hides when the trigger is clicked again', () => {
       page.togglePopover();
       page.popover.should('be.visible');
       page.togglePopover().shouldNotShowPopover();

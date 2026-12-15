@@ -1,40 +1,40 @@
 import { FileUploadPage, FIXTURE_FILES } from '../../pages';
 
-describe('Carga de Archivos', { tags: ['@regression', '@components'] }, () => {
+describe('File Upload', { tags: ['@regression', '@components'] }, () => {
   const page = new FileUploadPage();
 
   beforeEach(() => {
     page.open();
   });
 
-  it('acepta selección múltiple', () => {
+  it('accepts multiple selection', () => {
     page.input.should('be.visible').and('have.attr', 'multiple');
   });
 
-  it('inicia sin archivos seleccionados', () => {
+  it('starts with no files selected', () => {
     page.shouldHaveFiles([]);
   });
 
-  it('carga un archivo de texto', { tags: '@smoke' }, () => {
+  it('uploads a text file', { tags: '@smoke' }, () => {
     page.upload(FIXTURE_FILES.text).shouldHaveFiles(['sample.txt']);
   });
 
-  it('carga varios archivos de distintos tipos a la vez', { tags: '@smoke' }, () => {
+  it('uploads several files of different types at once', { tags: '@smoke' }, () => {
     page
       .upload([FIXTURE_FILES.text, FIXTURE_FILES.csv, FIXTURE_FILES.json, FIXTURE_FILES.image])
       .shouldHaveFiles(['sample.txt', 'users.csv', 'data.json', 'placeholder.png']);
   });
 
-  it('soporta drag & drop', () => {
+  it('supports drag & drop', () => {
     page.upload(FIXTURE_FILES.json, 'drag-drop').shouldHaveFiles(['data.json']);
   });
 
-  it('reemplaza la selección anterior al cargar nuevos archivos', () => {
+  it('replaces the previous selection when new files are chosen', () => {
     page.upload(FIXTURE_FILES.text).shouldHaveFiles(['sample.txt']);
     page.upload(FIXTURE_FILES.csv).shouldHaveFiles(['users.csv']);
   });
 
-  it('expone tamaño y tipo MIME del archivo cargado', () => {
+  it('exposes the size and MIME type of the uploaded file', () => {
     page.upload(FIXTURE_FILES.image);
     page.input.should(($input) => {
       const [file] = $input[0].files;
@@ -43,7 +43,7 @@ describe('Carga de Archivos', { tags: ['@regression', '@components'] }, () => {
     });
   });
 
-  it('dispara el evento change al seleccionar archivos', () => {
+  it('fires the change event when files are selected', () => {
     page.input.then(($input) => {
       const onChange = cy.stub().as('onChange');
       $input[0].addEventListener('change', onChange);
