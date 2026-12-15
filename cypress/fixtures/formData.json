@@ -1,0 +1,29 @@
+{
+  "validUser": {
+    "name": "Ada Lovelace",
+    "email": "ada.lovelace@geekqa.net",
+    "country": "Colombia",
+    "gender": "F",
+    "hobbies": ["reading", "travel"]
+  },
+  "countries": ["Colombia", "México", "España", "Argentina"],
+  "hobbies": {
+    "reading": "Lectura",
+    "travel": "Viajar",
+    "sports": "Deportes"
+  },
+  "invalidEmails": ["plainaddress", "user@", "@domain.com", "user name@mail.com"],
+  "validEmails": ["qa@geekqa.net", "first.last+tag@sub.domain.co"],
+  "messages": {
+    "advancedSuccess": "¡Formulario avanzado enviado con éxito!",
+    "multistepSubmitted": "Formulario multistep enviado.",
+    "simpleEmailInvalid": "Email inválido.",
+    "advanced": {
+      "name": "Ingresa tu nombre completo.",
+      "email": "Por favor ingresa un email válido.",
+      "country": "Selecciona un país.",
+      "gender": "Selecciona tu género.",
+      "hobbies": "Selecciona al menos un hobby."
+    }
+  }
+}

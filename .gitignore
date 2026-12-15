@@ -1,0 +1,15 @@
+node_modules/
+cypress/reports/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+.env
+
+# Logs and local artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/

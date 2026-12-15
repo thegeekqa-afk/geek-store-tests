@@ -1,0 +1,44 @@
+{
+  "desktop-fhd": {
+    "label": "Desktop Full HD",
+    "type": "desktop",
+    "viewport": { "width": 1920, "height": 1080 },
+    "userAgent": null
+  },
+  "laptop": {
+    "label": "Laptop HD",
+    "type": "desktop",
+    "viewport": { "width": 1366, "height": 768 },
+    "userAgent": null
+  },
+  "ipad-pro": {
+    "label": "iPad Pro 11",
+    "type": "tablet",
+    "viewport": { "width": 834, "height": 1194 },
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+  },
+  "ipad-mini": {
+    "label": "iPad Mini (portrait)",
+    "type": "tablet",
+    "viewport": { "width": 744, "height": 1133 },
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+  },
+  "iphone-14": {
+    "label": "iPhone 14",
+    "type": "mobile",
+    "viewport": { "width": 390, "height": 844 },
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+  },
+  "pixel-7": {
+    "label": "Google Pixel 7",
+    "type": "mobile",
+    "viewport": { "width": 412, "height": 915 },
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+  },
+  "galaxy-s20": {
+    "label": "Samsung Galaxy S20",
+    "type": "mobile",
+    "viewport": { "width": 360, "height": 800 },
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-G981B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+  }
+}

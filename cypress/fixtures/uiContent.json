@@ -1,0 +1,22 @@
+{
+  "header": {
+    "title": "Sitio de prácticas de automation sobre componentes web",
+    "subtitle": "GeekQA"
+  },
+  "pageTitle": "Sitio de prácticas de automation sobre componentes web - GeekQA",
+  "footer": "© 2025 Esteban Balvin www.geekqa.net",
+  "alert": { "strong": "¡Atención!", "text": "Esta es una alerta de práctica." },
+  "modal": { "title": "Título Modal", "body": "Contenido del modal con una imagen:" },
+  "tabs": [
+    { "label": "Home", "content": "Contenido Home" },
+    { "label": "Profile", "content": "Contenido Profile" }
+  ],
+  "accordion": ["Galería", "Texto Largo", "Imagen y Descripción", "Código de Ejemplo"],
+  "toast": { "title": "Notificación", "body": "¡Operación exitosa!", "autohideMs": 2000 },
+  "tooltip": "Este es un tooltip",
+  "popover": { "title": "Popover", "body": "Contenido del popover" },
+  "breadcrumb": ["Home", "Library", "Data"],
+  "pagination": { "totalRows": 15, "perPage": 10 },
+  "flipCards": ["Descripción 1", "Descripción 2", "Descripción 3"],
+  "iframe": { "src": "https://example.com", "heading": "Example Domain" }
+}

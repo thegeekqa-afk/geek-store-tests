@@ -1,0 +1,43 @@
+{
+  "name": "geekqa-cypress-automation",
+  "version": "1.0.0",
+  "description": "Suite E2E en Cypress (POM) para https://automation.geekqa.net",
+  "scripts": {
+    "cy:open": "cypress open --e2e",
+    "test": "cypress run",
+    "test:smoke": "cypress run --expose grepTags=\"@smoke+-@bug\"",
+    "test:regression": "cypress run --expose grepTags=\"@regression+-@bug\"",
+    "test:forms": "cypress run --spec \"cypress/e2e/forms/**\"",
+    "test:components": "cypress run --spec \"cypress/e2e/components/**\"",
+    "test:bugs": "cypress run --expose grepTags=@bug",
+    "test:chrome": "cypress run --browser chrome",
+    "test:edge": "cypress run --browser edge",
+    "test:firefox": "cypress run --browser firefox",
+    "test:electron": "cypress run --browser electron",
+    "test:mobile": "cypress run --expose device=iphone-14",
+    "test:tablet": "cypress run --expose device=ipad-pro",
+    "test:responsive": "cypress run --spec \"cypress/e2e/cross-browser/responsive.cy.js\"",
+    "test:cross-browser": "node scripts/cross-browser.js",
+    "test:cross-browser:full": "node scripts/cross-browser.js --devices desktop-fhd,laptop,ipad-pro,iphone-14,pixel-7 --tags \"-@bug\"",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "clean:reports": "node -e \"require('fs').rmSync('cypress/reports',{recursive:true,force:true})\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cypress/grep": "^7.0.0",
+    "@eslint/js": "^10.0.1",
+    "cypress": "^16.5.1",
+    "cypress-mochawesome-reporter": "^5.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-cypress": "^7.3.0",
+    "globals": "^17.15.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

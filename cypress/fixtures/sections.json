@@ -1,0 +1,20 @@
+[
+  { "id": "alertbox", "label": "Alert Box", "heading": "Alert Box" },
+  { "id": "datepicker", "label": "Date Picker", "heading": "Date Picker" },
+  { "id": "iframe", "label": "Iframe", "heading": "Iframe" },
+  { "id": "modal", "label": "Modal", "heading": "Modal" },
+  { "id": "carousel", "label": "Carrusel", "heading": "Carrusel" },
+  { "id": "accordion", "label": "Acordeón", "heading": "Acordeón" },
+  { "id": "tabs", "label": "Pestañas", "heading": "Pestañas" },
+  { "id": "toast", "label": "Toast", "heading": "Toast" },
+  { "id": "tooltip", "label": "Tooltip/Popover", "heading": "Tooltip / Popover" },
+  { "id": "breadcrumb", "label": "Breadcrumb", "heading": "Breadcrumb" },
+  { "id": "pagination", "label": "Paginación", "heading": "Paginación" },
+  { "id": "progress-slider", "label": "Progreso/Slider", "heading": "Progreso / Slider" },
+  { "id": "colorpicker", "label": "Color Picker", "heading": "Color Picker" },
+  { "id": "fileupload", "label": "Carga de Archivos", "heading": "Carga de Archivos" },
+  { "id": "form-simple", "label": "Formulario Simple", "heading": "Formulario Simple" },
+  { "id": "form-multistep", "label": "Form. Paso a Paso", "heading": "Formulario Paso a Paso" },
+  { "id": "form-advanced", "label": "Formulario Avanzado", "heading": "Formulario Avanzado" },
+  { "id": "random", "label": "Texto & Multimedia", "heading": "Texto & Multimedia" }
+]

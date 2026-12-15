@@ -1,0 +1,53 @@
+name: Cypress E2E
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1-5' # weekdays 06:00 UTC
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  e2e:
+    needs: lint
+    runs-on: ubuntu-latest
+    # Official image with Chrome, Edge and Firefox preinstalled.
+    container:
+      image: cypress/browsers:latest
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, edge, firefox, electron]
+        device: [laptop, iphone-14]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cypress run (${{ matrix.browser }} @ ${{ matrix.device }})
+        uses: cypress-io/github-action@v6
+        with:
+          command: >-
+            npx cypress run
+            --browser ${{ matrix.browser }}
+            --expose device=${{ matrix.device }}
+            --reporter-options reportDir=cypress/reports/${{ matrix.browser }}-${{ matrix.device }}
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.browser }}-${{ matrix.device }}
+          path: cypress/reports
+          retention-days: 14
