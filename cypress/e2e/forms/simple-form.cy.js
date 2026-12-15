@@ -47,4 +47,15 @@ describe('Simple form', { tags: ['@regression', '@forms'] }, () => {
     page.email.should('match', ':valid');
     page.feedback.should('not.be.visible');
   });
+
+  context('Known defects', { tags: '@bug' }, () => {
+    it('accepts an email containing a space in the local part (BUG-08)', () => {
+      // A space in the local part should fail HTML5 email validation but doesn't; see BUGS.md.
+      cy.on('window:before:unload', cy.stub().as('unload'));
+      page.fillEmail(data.invalidEmailWithSpace);
+      page.email.should('match', ':valid');
+      page.submit();
+      cy.get('@unload').should('have.been.calledOnce');
+    });
+  });
 });

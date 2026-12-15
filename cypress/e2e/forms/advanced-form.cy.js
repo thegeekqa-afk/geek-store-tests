@@ -166,5 +166,10 @@ describe('Advanced form', { tags: ['@regression', '@forms'] }, () => {
       page.shouldBeSubmittedSuccessfully(messages.advancedSuccess);
       page.genderError.should('not.be.visible');
     });
+
+    it('accepts an email containing a space in the local part (BUG-08)', () => {
+      page.fillForm({ ...validUser, email: data.invalidEmailWithSpace }).submit();
+      page.shouldBeSubmittedSuccessfully(messages.advancedSuccess);
+    });
   });
 });

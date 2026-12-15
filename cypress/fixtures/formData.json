@@ -14,6 +14,7 @@
   },
   "invalidEmails": ["plainaddress", "user@", "@domain.com", "user@@mail.com"],
   "validEmails": ["qa@geekqa.net", "first.last+tag@sub.domain.co"],
+  "invalidEmailWithSpace": "user name@mail.com",
   "messages": {
     "advancedSuccess": "¡Formulario avanzado enviado con éxito!",
     "multistepSubmitted": "Formulario multistep enviado.",

@@ -5,6 +5,7 @@ Defects found while analysing and automating the site. Each one is covered by te
 
 | ID | Section | Severity | Summary |
 |----|---------|----------|---------|
+| BUG-08 | Simple & Advanced forms | Medium | Email validation accepts a space in the local part |
 | BUG-07 | Layout (mobile) | High | On viewports < 768px the sticky sidebar covers the section content |
 | BUG-01 | Multi-step form | High | All 3 steps are displayed at the same time |
 | BUG-02 | Multi-step form | Medium | Can move forward with empty or invalid required fields |
@@ -14,6 +15,14 @@ Defects found while analysing and automating the site. Each one is covered by te
 | BUG-05 | Breadcrumb | Low (a11y) | Missing `aria-label` and `aria-current` |
 
 ---
+
+### BUG-08 – Email validation accepts a space in the local part
+- **Steps:** on "Formulario Simple" or "Formulario Avanzado", enter `user name@mail.com` as the
+  email and submit.
+- **Expected:** the native HTML5 `type="email"` pattern rejects a local part containing a space,
+  and the field is marked `:invalid`.
+- **Actual:** the field is accepted as `:valid` and the form submits successfully.
+- **Tests:** `simple-form.cy.js` and `advanced-form.cy.js` › "Known defects".
 
 ### BUG-07 – The sidebar covers the content on mobile and portrait tablets
 - **Steps:** open the site on a viewport narrower than 768px (iPhone 14, Pixel 7, iPad Mini

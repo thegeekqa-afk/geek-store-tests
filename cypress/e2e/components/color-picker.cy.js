@@ -26,12 +26,17 @@ describe('Color Picker', { tags: ['@regression', '@components'] }, () => {
     page.input.should('have.value', '#abcdef');
   });
 
-  // Browsers sanitize differently (Chromium parses CSS color names, others fall back to
-  // #000000), so the contract checked here is the one shared by all of them.
-  ['not-a-color', '#12', 'red'].forEach((value) => {
-    it(`always keeps a valid #rrggbb value after setting "${value}"`, () => {
+  ['not-a-color', '#12'].forEach((value) => {
+    it(`sanitizes the malformed value "${value}" back to the default #000000`, () => {
       page.pickColor(value);
-      page.input.invoke('val').should('match', HEX_COLOR);
+      page.input.should('have.value', '#000000');
     });
+  });
+
+  // Browsers sanitize CSS color names differently (Chromium parses them, others fall back
+  // to #000000), so only the shared contract -- still a valid #rrggbb -- is checked here.
+  it('always keeps a valid #rrggbb value after setting the CSS color name "red"', () => {
+    page.pickColor('red');
+    page.input.invoke('val').should('match', HEX_COLOR);
   });
 });
